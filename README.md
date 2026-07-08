@@ -41,7 +41,7 @@ Dopo l'avvio:
 
 | Email | Password |
 |---|---|
-| sofia.esposito@student.it | Piemonte26! |
+| ivan.limbarinu@student.it | Piemonte26! |
 | daniele.occhi@student.it | Torino26! |
 | stefan.codreanu@student.it | ItsAcademy26! |
 
