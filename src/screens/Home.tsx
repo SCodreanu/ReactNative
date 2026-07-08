@@ -1,0 +1,47 @@
+// src\screens\Home.tsx
+
+import { useNavigation } from "@react-navigation/native"
+import { SafeAreaView } from "react-native-safe-area-context"
+import { FlatList } from "react-native"
+import MealCard from "../components/MealCard"
+import MealFilters from "../components/MealFilters"
+import LoadingView from "../components/LoadingView"
+import ErrorView from "../components/ErrorView"
+import { useMeals } from "../hooks/useMeals"
+import { useTheme } from "../context/ThemeContext"
+
+export default function Home() {
+  // ===== Navigation =====
+  const navigation = useNavigation<any>()
+  const { styles } = useTheme()
+
+  // ===== Load Meals =====
+  const { status, items, message, reload } = useMeals()
+
+  // ===== Return Views =====
+  // ----- Loading -----
+  if (status === "loading") return <LoadingView />
+  // ----- Error -----
+  if (status === "error") return <ErrorView message={message} onRetry={reload} />
+  // ----- Home -----
+  return (
+    <SafeAreaView style={styles.safeAreaView}>
+      <FlatList
+        data={items}
+        keyExtractor={(item) => item.idMeal}
+        numColumns={2}
+        columnWrapperStyle={styles.gridRow}
+        contentContainerStyle={styles.flatList}
+        ListHeaderComponent={<MealFilters activeFilter="all" />}
+        renderItem={({ item }) => (
+          <MealCard
+            meal={item}
+            onPress={() => {
+              navigation.navigate("Details", { id: item.idMeal })
+            }}
+          />
+        )}
+      />
+    </SafeAreaView>
+  )
+}
