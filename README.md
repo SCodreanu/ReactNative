@@ -24,7 +24,7 @@ Italian Meals App permette di esplorare piatti della cucina italiana tramite l'A
 
 ```bash
 git clone https://github.com/SCodreanu/ReactNative.git
-cd ItalianMeal
+cd ReactNative
 npm install
 npx expo start
 ```
@@ -112,6 +112,7 @@ Palette e spaziature centralizzate in `src/theme/tokens.ts`, stili condivisi in 
 │   ├── context/
 │   │   ├── AuthContext.tsx
 │   │   └── FavoritesContext.tsx
+│   │   └── ThemeContext.tsx
 │   ├── hooks/
 │   │   └── useMeals.ts
 │   ├── screens/
